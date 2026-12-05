@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadi tester Beres · Become a Beres tester</title>
+<meta name="description" content="Bantu uji Beres, pembersih memori Android dari Ron Dev Solutions. 3 langkah, sekitar 2 menit.">
+<meta property="og:title" content="Jadi tester Beres 🧹">
+<meta property="og:description" content="Bantu uji Beres sebelum rilis: 3 langkah, sekitar 2 menit.">
+<meta property="og:image" content="https://rondimarten07.github.io/assets/beres-icon.webp">
+<meta name="theme-color" content="#1347B5">
+<style>
+  @font-face { font-family: "Jakarta"; src: url("../../fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+  :root { --blue: #1E6BF0; --blue-d: #1347B5; --orange: #FF8A3D; --ink: #0F1A2E; --muted: #55657F; --bg: #F3F6FC; --line: #E3E8F2; --green: #1F9D6B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Jakarta", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .top { background: radial-gradient(500px 260px at 90% 0%, rgba(255,138,61,.35), transparent 60%), linear-gradient(155deg, #1E6BF0, #1347B5); color: #fff; padding: 22px 20px 70px; }
+  .bar { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: #fff; text-decoration: none; opacity: .92; }
+  .langs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.14); }
+  .langs a { color: rgba(255,255,255,.8); text-decoration: none; font-weight: 700; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; }
+  .langs a.active { background: #fff; color: var(--blue-d); }
+  .hero { max-width: 560px; margin: 34px auto 0; text-align: center; }
+  .hero img { width: 92px; height: 92px; border-radius: 26px; box-shadow: 0 18px 40px rgba(5,20,60,.35); }
+  .hero h1 { margin: 20px 0 8px; font-size: 32px; line-height: 1.12; letter-spacing: -1px; }
+  .hero p { margin: 0 auto; max-width: 440px; color: rgba(255,255,255,.86); font-size: 16px; }
+  .meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); }
+  main { max-width: 560px; margin: -44px auto 0; padding: 0 16px 40px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 20px; margin-bottom: 14px; box-shadow: 0 10px 30px rgba(15,26,46,.06); }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff; background: var(--blue); }
+  .step h2 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
+  .step p { margin: 4px 0 14px; color: var(--muted); font-size: 14.5px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 18px; border-radius: 16px; font-weight: 800; font-size: 16px; text-decoration: none; color: #fff; background: var(--blue); box-shadow: 0 8px 20px rgba(30,107,240,.28); }
+  .btn.alt { background: var(--ink); box-shadow: 0 8px 20px rgba(15,26,46,.2); }
+  .btn.play { background: var(--green); box-shadow: 0 8px 20px rgba(31,157,107,.25); }
+  .btn svg { width: 20px; height: 20px; }
+  .hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .warn { border-radius: 20px; padding: 16px 18px; background: #FFF5EC; border: 1px solid #FFD9BD; color: #7A3E10; font-size: 14.5px; margin-bottom: 14px; }
+  .warn b { color: #5C2B06; }
+  .warn ul { margin: 8px 0 0; padding-left: 20px; }
+  .warn li { margin: 4px 0; }
+  .faq { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 6px 20px; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  summary::after { content: "+"; color: var(--blue); font-weight: 800; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 34px; }
+  footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  html.js.lang-en [data-lang="id"], html.js.lang-id [data-lang="en"] { display: none !important; }
+</style>
+<script>
+  (function () {
+    var r = document.documentElement; r.classList.add("js");
+    var l = location.hash.indexOf("#en") === 0 ? "en" : "id";
+    r.classList.add("lang-" + l); r.lang = l;
+    window.__setLang = function (x) {
+      r.classList.remove("lang-en", "lang-id"); r.classList.add("lang-" + x); r.lang = x;
+      var a = document.querySelectorAll(".langs a");
+      for (var i = 0; i < a.length; i++) a[i].classList.toggle("active", a[i].getAttribute("data-l") === x);
+    };
+  })();
+</script>
+</head>
+<body>
+
+<div class="top">
+  <div class="bar">
+    <a class="brand" href="https://rondimarten07.github.io/">
+      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#1E2B6B"/><path d="M34 72V30h17a12 12 0 0 1 0 24H34M50 54l15 18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="30" r="7" fill="#FF8A3D"/></svg>
+      Ron Dev Solutions
+    </a>
+    <div class="langs"><a href="#id" data-l="id">ID</a><a href="#en" data-l="en">EN</a></div>
+  </div>
+  <div class="hero">
+    <img src="../../assets/beres-icon.webp" alt="Beres">
+    <h1><span data-lang="id">Bantu uji Beres 🧹</span><span data-lang="en">Help test Beres 🧹</span></h1>
+    <p>
+      <span data-lang="id">Beres membantu menemukan foto duplikat, foto mirip, dan file besar supaya memori HP lega. Sebelum rilis, kami butuh bantuanmu sebagai tester.</span>
+      <span data-lang="en">Beres finds duplicate photos, similar shots and large files to free up your phone's storage. Before launch, we need your help as a tester.</span>
+    </p>
+    <div class="meta">
+      <span><span data-lang="id">⏱ ± 2 menit</span><span data-lang="en">⏱ ~2 minutes</span></span>
+      <span><span data-lang="id">📱 HP Android</span><span data-lang="en">📱 Android phone</span></span>
+      <span><span data-lang="id">🆓 Gratis</span><span data-lang="en">🆓 Free</span></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="warn">
+    <b><span data-lang="id">Sebelum mulai</span><span data-lang="en">Before you start</span></b>
+    <ul>
+      <li><span data-lang="id">Pakai <b>akun Gmail yang sama</b> dengan yang login di Play Store HP-mu, di semua langkah.</span><span data-lang="en">Use <b>the same Gmail account</b> that's signed in to Play Store on your phone, for every step.</span></li>
+      <li><span data-lang="id">Ikuti langkahnya <b>berurutan</b>: 1 → 2 → 3.</span><span data-lang="en">Follow the steps <b>in order</b>: 1 → 2 → 3.</span></li>
+    </ul>
+  </div>
+
+  <section class="card step">
+    <div class="num">1</div>
+    <div>
+      <h2><span data-lang="id">Gabung grup tester</span><span data-lang="en">Join the tester group</span></h2>
+      <p><span data-lang="id">Buka grup, lalu ketuk <b>"Bergabung ke grup"</b>. Ini yang membuka akses tes untuk akunmu.</span><span data-lang="en">Open the group and tap <b>"Join group"</b>. This unlocks test access for your account.</span></p>
+      <a class="btn" href="https://groups.google.com/g/beres-app-testers" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>
+        <span data-lang="id">Gabung grup</span><span data-lang="en">Join group</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">2</div>
+    <div>
+      <h2><span data-lang="id">Jadi penguji</span><span data-lang="en">Become a tester</span></h2>
+      <p><span data-lang="id">Buka halaman tes Google Play, lalu ketuk <b>"Jadi penguji"</b> (Become a tester).</span><span data-lang="en">Open the Google Play test page and tap <b>"Become a tester"</b>.</span></p>
+      <a class="btn alt" href="https://play.google.com/apps/testing/com.beres.devicecleaner" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span data-lang="id">Jadi penguji</span><span data-lang="en">Become a tester</span>
+      </a>
+      <div class="hint"><span data-lang="id">Muncul "tidak ditemukan"? Pastikan langkah 1 sudah selesai dan memakai Gmail yang sama, lalu coba lagi beberapa menit kemudian.</span><span data-lang="en">Seeing "not found"? Make sure step 1 is done with the same Gmail, then try again in a few minutes.</span></div>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">3</div>
+    <div>
+      <h2><span data-lang="id">Install & coba Beres</span><span data-lang="en">Install & try Beres</span></h2>
+      <p><span data-lang="id">Install dari Google Play, izinkan akses foto, lalu ketuk <b>Mulai scan</b>.</span><span data-lang="en">Install from Google Play, allow photo access, then tap <b>Start scan</b>.</span></p>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.beres.devicecleaner" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
+        <span data-lang="id">Buka di Google Play</span><span data-lang="en">Open in Google Play</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="warn">
+    <b><span data-lang="id">🙏 Mohon bantuannya</span><span data-lang="en">🙏 Please help us</span></b>
+    <ul>
+      <li><span data-lang="id"><b>Jangan keluar</b> dari grup atau program tester selama <b>14 hari</b>. Google mewajibkan ini sebelum app boleh rilis.</span><span data-lang="en"><b>Don't leave</b> the group or the testing program for <b>14 days</b>. Google requires this before the app can launch.</span></li>
+      <li><span data-lang="id">Buka Beres sesekali dan coba fiturnya: scan, duplikat persis, foto mirip.</span><span data-lang="en">Open Beres now and then and try its features: scan, exact duplicates, similar photos.</span></li>
+      <li><span data-lang="id">Ada bug atau saran? Kirim lewat Play Store (halaman Beres → <i>Kirim masukan</i>) atau email ke <a href="mailto:rondimarten@gmail.com">rondimarten@gmail.com</a>.</span><span data-lang="en">Found a bug or have an idea? Send it via Play Store (Beres page → <i>Send feedback</i>) or email <a href="mailto:rondimarten@gmail.com">rondimarten@gmail.com</a>.</span></li>
+    </ul>
+  </div>
+
+  <div class="faq">
+    <details>
+      <summary><span data-lang="id">Apakah foto saya diupload?</span><span data-lang="en">Are my photos uploaded?</span></summary>
+      <p><span data-lang="id">Tidak. Semua foto dianalisis di HP-mu, dan Beres tidak pernah menghapus apa pun tanpa konfirmasi darimu dan dari Android.</span><span data-lang="en">No. All photos are analyzed on your phone, and Beres never deletes anything without your and Android's confirmation.</span></p>
+    </details>
+    <details>
+      <summary><span data-lang="id">Apakah berbayar?</span><span data-lang="en">Does it cost anything?</span></summary>
+      <p><span data-lang="id">Menjadi tester gratis. Beres Pro bersifat opsional dan pembeliannya menagih uang sungguhan, jadi tidak perlu dicoba kecuali kamu memang ingin membeli.</span><span data-lang="en">Testing is free. Beres Pro is optional and a purchase charges real money, so there's no need to try it unless you really want to buy.</span></p>
+    </details>
+    <details>
+      <summary><span data-lang="id">Bagaimana cara berhenti jadi tester?</span><span data-lang="en">How do I stop testing?</span></summary>
+      <p><span data-lang="id">Setelah 14 hari, buka lagi link langkah 2 dan pilih <i>Keluar dari program</i>, lalu keluar dari grup. Kamu tetap bisa memakai Beres versi publik.</span><span data-lang="en">After 14 days, open the step 2 link again, choose <i>Leave the program</i>, then leave the group. You can keep using the public version of Beres.</span></p>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <span data-lang="id">Terima kasih sudah membantu! 💙</span><span data-lang="en">Thank you for helping! 💙</span><br>
+  © 2026 Ron Dev Solutions · <a href="../../beres-privacy/">Privacy</a> · <a href="../../">rondimarten07.github.io</a>
+</footer>
+
+<script>
+  (function () {
+    window.__setLang(document.documentElement.classList.contains("lang-en") ? "en" : "id");
+    var a = document.querySelectorAll(".langs a");
+    for (var i = 0; i < a.length; i++) a[i].addEventListener("click", function (e) {
+      e.preventDefault(); var l = this.getAttribute("data-l");
+      history.replaceState(null, "", l === "en" ? "#en" : location.pathname); window.__setLang(l);
+    });
+  })();
+</script>
+</body>
+</html>
