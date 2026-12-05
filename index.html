@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ron Dev Solutions — Independent mobile &amp; web product studio</title>
+<meta name="description" content="Ron Dev Solutions is an independent studio from Indonesia that builds its own mobile and web apps — simple, private and genuinely useful. Maker of Beres.">
+<meta property="og:title" content="Ron Dev Solutions">
+<meta property="og:description" content="An independent studio building its own mobile and web apps. Maker of Beres.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rondimarten07.github.io/">
+<meta name="theme-color" content="#0B1326">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%231E2B6B'/%3E%3Cpath d='M34 72V30h17a12 12 0 0 1 0 24H34M50 54l15 18' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='72' cy='30' r='7' fill='%23FF8A3D'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Jakarta"; src: url("fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+  :root {
+    --night: #0B1326; --night-2: #121C38; --indigo: #3B4BDB; --blue: #1E6BF0; --sky: #8AB4FF;
+    --orange: #FF8A3D; --ink: #0F1A2E; --muted: #55657F; --bg: #F5F7FC; --card: #FFFFFF; --line: #E3E8F2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; font-family: "Jakarta", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue); }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  h2.title { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -1.4px; margin: 14px 0 12px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0; }
+
+  /* Nav */
+  header.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .25s, box-shadow .25s; }
+  header.nav.solid { background: rgba(11, 19, 38, 0.86); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 800; letter-spacing: -0.3px; font-size: 18px; }
+  .logo small { display: block; font-weight: 600; font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--sky); margin-top: -2px; }
+  .menu { display: flex; gap: 26px; margin-left: auto; }
+  .menu a { color: rgba(255,255,255,0.78); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .menu a:hover { color: #fff; }
+  .langs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.08); }
+  .langs a { text-decoration: none; color: rgba(255,255,255,0.7); font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+  .langs a.active { background: #fff; color: var(--night); }
+  @media (max-width: 820px) { .menu { display: none; } .langs { margin-left: auto; } }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; color: #fff; padding: 150px 0 110px;
+          background: radial-gradient(900px 500px at 85% 10%, rgba(59, 75, 219, 0.55), transparent 60%),
+                      radial-gradient(700px 500px at 0% 100%, rgba(30, 107, 240, 0.35), transparent 60%),
+                      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+                 background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px); background-size: 28px 28px;
+                 mask-image: linear-gradient(180deg, #000, transparent 85%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding-top: 120px; } }
+  .badge-line { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px;
+                background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); }
+  .badge-line b { background: var(--orange); color: #fff; font-size: 11px; letter-spacing: 1px; padding: 3px 8px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -2.6px; margin: 22px 0 20px; font-weight: 800; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, #8AB4FF, #FFB067); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { font-size: 19px; color: rgba(255,255,255,0.78); max-width: 560px; margin: 0 0 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: #fff; color: var(--night); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .facts { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 44px; color: rgba(255,255,255,0.7); font-size: 14.5px; font-weight: 600; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .facts svg { width: 18px; height: 18px; stroke: var(--sky); }
+
+  .stage { position: relative; height: 560px; }
+  @media (max-width: 900px) { .stage { height: 520px; margin-top: 10px; } }
+  .phone { position: absolute; width: 250px; border-radius: 38px; padding: 9px; background: #060B18;
+           box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08) inset; }
+  .phone img { display: block; width: 100%; border-radius: 30px; }
+  .phone.a { left: 50%; top: 10px; transform: translateX(-62%) rotate(-4deg); z-index: 2; }
+  .phone.b { left: 50%; top: 70px; transform: translateX(-5%) rotate(6deg); opacity: .92; }
+  .float { position: absolute; z-index: 3; background: #fff; color: var(--ink); border-radius: 18px; padding: 12px 16px; display: flex; gap: 12px; align-items: center;
+           box-shadow: 0 20px 40px rgba(0,0,0,0.3); font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .float small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+  .float img { width: 40px; height: 40px; border-radius: 11px; }
+  .float.one { left: 0; bottom: 70px; transform: rotate(-3deg); }
+  .float.two { right: 0; top: 40px; transform: rotate(3deg); }
+  .dot-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #E3F5EC; }
+  .dot-ico svg { width: 22px; height: 22px; stroke: #1F9D6B; }
+
+  section { padding: 100px 0; }
+  /* Who */
+  .who { background: var(--card); border-bottom: 1px solid var(--line); }
+  .who .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .who .grid { grid-template-columns: 1fr; gap: 28px; } }
+  .note { margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: #FFF5EC; border: 1px solid #FFD9BD; color: #7A3E10; font-weight: 600; font-size: 15.5px; }
+  .pillars { display: grid; gap: 14px; }
+  .pillar { display: flex; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+  .pillar .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #E6EEFE; }
+  .pillar .ic svg { width: 24px; height: 24px; stroke: var(--blue); }
+  .pillar b { display: block; font-size: 17px; letter-spacing: -0.2px; }
+  .pillar p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* Products */
+  .products .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; }
+  .pgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; }
+  @media (max-width: 900px) { .pgrid { grid-template-columns: 1fr; } }
+  .pcard { position: relative; overflow: hidden; border-radius: 30px; background: var(--card); border: 1px solid var(--line); padding: 34px; }
+  .pcard.beres { background: linear-gradient(150deg, #1E6BF0 0%, #1347B5 100%); color: #fff; border: 0; display: grid; grid-template-columns: 1fr 210px; gap: 20px; min-height: 420px; }
+  @media (max-width: 640px) { .pcard.beres { grid-template-columns: 1fr; } .pcard.beres .shot { display: none; } }
+  .pcard .top { display: flex; align-items: center; gap: 14px; }
+  .pcard .top img { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+  .pcard h3 { margin: 0; font-size: 28px; letter-spacing: -0.8px; }
+  .pcard .tag { font-size: 13px; font-weight: 700; opacity: .85; }
+  .pcard.beres p { color: rgba(255,255,255,0.86); font-size: 16.5px; margin: 20px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+  .chip { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+  .pcard .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pcard .links a, .pcard .links .main { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,0.14); }
+  .pcard .links .main { background: #fff; color: var(--blue); }
+  .pcard .shot { position: relative; }
+  .pcard .shot img { position: absolute; width: 210px; border-radius: 26px; border: 7px solid #0A1330; top: 10px; right: -6px; transform: rotate(5deg); box-shadow: 0 30px 60px rgba(0,0,0,0.35); }
+  .pcard.next { display: flex; flex-direction: column; justify-content: space-between; background: repeating-linear-gradient(135deg, #fff 0 14px, #F7F9FD 14px 28px); border-style: dashed; border-width: 2px; }
+  .pcard.next .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: #EEF2FB; }
+  .pcard.next .ic svg { width: 30px; height: 30px; stroke: var(--indigo); }
+  .pcard.next h3 { margin-top: 22px; }
+  .pcard.next p { color: var(--muted); }
+
+  /* Approach */
+  .approach { background: var(--night); color: #fff; }
+  .approach .lead { color: rgba(255,255,255,0.72); }
+  .approach .title { color: #fff; }
+  .agrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  @media (max-width: 960px) { .agrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .agrid { grid-template-columns: 1fr; } }
+  .acard { border-radius: 24px; padding: 26px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); }
+  .acard .n { font-size: 13px; font-weight: 800; color: var(--orange); letter-spacing: 1px; }
+  .acard b { display: block; font-size: 19px; margin: 12px 0 8px; letter-spacing: -0.3px; }
+  .acard p { margin: 0; color: rgba(255,255,255,0.7); font-size: 15px; }
+
+  /* Story */
+  .story .grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+  @media (max-width: 860px) { .story .grid { grid-template-columns: 1fr; } }
+  .monogram { aspect-ratio: 1; max-width: 380px; width: 100%; border-radius: 40px; display: grid; place-items: center;
+              background: radial-gradient(circle at 30% 20%, #3B4BDB, #1E2B6B 70%); box-shadow: 0 40px 80px rgba(30, 43, 107, 0.35); }
+  .monogram svg { width: 52%; }
+  .story p { color: var(--muted); font-size: 17px; }
+  .story p strong { color: var(--ink); }
+
+  /* Contact */
+  .contact { padding-top: 0; }
+  .cbox { border-radius: 32px; padding: 54px clamp(24px, 5vw, 64px); color: #fff; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center;
+          background: radial-gradient(600px 300px at 100% 0%, rgba(255, 138, 61, 0.35), transparent 60%), linear-gradient(140deg, #1E2B6B, #1E6BF0); }
+  @media (max-width: 860px) { .cbox { grid-template-columns: 1fr; } }
+  .cbox h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -1.2px; line-height: 1.1; }
+  .cbox p { margin: 0; color: rgba(255,255,255,0.82); font-size: 17px; }
+  .mail { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 17px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); word-break: break-all; }
+  .mail svg { flex: none; width: 26px; height: 26px; stroke: var(--blue); }
+  .mail small { display: block; font-weight: 600; color: var(--muted); font-size: 13px; }
+
+  footer { padding: 46px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  html:not(.js) .reveal { opacity: 1; transform: none; }
+
+  /* One language at a time (JS on). */
+  html.js.lang-en [data-lang="id"], html.js.lang-id [data-lang="en"] { display: none !important; }
+</style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    var lang = location.hash.indexOf("#id") === 0 ? "id" : "en";
+    root.classList.add("lang-" + lang);
+    root.lang = lang;
+    window.__setLang = function (l) {
+      root.classList.remove("lang-en", "lang-id"); root.classList.add("lang-" + l); root.lang = l;
+      var a = document.querySelectorAll(".langs a");
+      for (var i = 0; i < a.length; i++) a[i].classList.toggle("active", a[i].getAttribute("data-l") === l);
+      var x = document.querySelectorAll("a[data-xlink]");
+      for (var j = 0; j < x.length; j++) x[j].href = x[j].getAttribute("data-xlink") + (l === "id" ? "#id" : "");
+    };
+  })();
+</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ron Dev Solutions">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4BDB"/><stop offset="1" stop-color="#1E2B6B"/></linearGradient></defs>
+        <rect width="100" height="100" rx="26" fill="url(#lg)"/>
+        <path d="M34 72V30h17a12 12 0 0 1 0 24H34M50 54l15 18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="72" cy="30" r="7" fill="#FF8A3D"/>
+      </svg>
+      <span>Ron Dev Solutions<small>Product studio</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#products"><span data-lang="en">Products</span><span data-lang="id">Produk</span></a>
+      <a href="#approach"><span data-lang="en">Approach</span><span data-lang="id">Prinsip</span></a>
+      <a href="#about"><span data-lang="en">About</span><span data-lang="id">Tentang</span></a>
+      <a href="#contact"><span data-lang="en">Contact</span><span data-lang="id">Kontak</span></a>
+    </nav>
+    <div class="langs" role="navigation" aria-label="Language">
+      <a href="#en" data-l="en">EN</a>
+      <a href="#id" data-l="id">ID</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge-line"><b>NEW</b>
+        <span data-lang="en">Beres — our storage cleaner for Android</span>
+        <span data-lang="id">Beres — pembersih memori untuk Android</span>
+      </span>
+      <h1>
+        <span data-lang="en">Everyday problems,<br><em>beautifully solved.</em></span>
+        <span data-lang="id">Masalah <span style="white-space:nowrap">sehari‑hari</span>,<br><em>diselesaikan dengan apik.</em></span>
+      </h1>
+      <p class="sub">
+        <span data-lang="en">Ron Dev Solutions is an independent studio from Indonesia that designs and builds its own mobile and web apps — simple, private and genuinely useful for everyone.</span>
+        <span data-lang="id">Ron Dev Solutions adalah studio independen dari Indonesia yang merancang dan membangun aplikasi mobile dan web miliknya sendiri — sederhana, menjaga privasi, dan benar-benar bermanfaat bagi masyarakat.</span>
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#products"><span data-lang="en">See our apps</span><span data-lang="id">Lihat aplikasi kami</span> →</a>
+        <a class="btn ghost" href="#about"><span data-lang="en">Our story</span><span data-lang="id">Cerita kami</span></a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-lang="en">Mobile &amp; web</span><span data-lang="id">Mobile &amp; web</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-lang="en">Privacy first</span><span data-lang="id">Privasi nomor satu</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><span data-lang="en">Made in Indonesia</span><span data-lang="id">Buatan Indonesia</span></span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="phone b"><img src="assets/beres-duplicates.webp" alt="" loading="lazy"></div>
+      <div class="phone a"><img src="assets/beres-home.webp" alt=""></div>
+      <div class="float two"><img src="assets/beres-icon.webp" alt=""><div>Beres<small><span data-lang="en">Storage, sorted.</span><span data-lang="id">Memori beres.</span></small></div></div>
+      <div class="float one"><div class="dot-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><span data-lang="en">On-device</span><span data-lang="id">Di perangkat</span><small><span data-lang="en">nothing uploaded</span><span data-lang="id">tidak ada yang diunggah</span></small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow"><span data-lang="en">Who we are</span><span data-lang="id">Siapa kami</span></span>
+      <h2 class="title"><span data-lang="en">A product studio, not an agency.</span><span data-lang="id">Studio produk, bukan agensi.</span></h2>
+      <p class="lead">
+        <span data-lang="en">We don't build apps for clients. We find everyday problems worth solving, then design, build and maintain our own apps for them — from the first sketch to every update after launch.</span>
+        <span data-lang="id">Kami tidak membuat aplikasi pesanan klien. Kami mencari masalah sehari-hari yang layak diselesaikan, lalu merancang, membangun, dan merawat aplikasi kami sendiri untuk itu — dari sketsa pertama sampai setiap pembaruan setelah rilis.</span>
+      </p>
+      <div class="note">
+        <span data-lang="en">Ron Dev Solutions is a one-person studio. Every app is built with care for the people who use it, not for a client brief.</span>
+        <span data-lang="id">Ron Dev Solutions adalah studio perorangan. Setiap aplikasi dibuat dengan memikirkan orang yang memakainya, bukan untuk memenuhi pesanan.</span>
+      </div>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+        <div><b><span data-lang="en">Find real problems</span><span data-lang="id">Mencari masalah nyata</span></b><p><span data-lang="en">Full phones, messy galleries, small daily frustrations most people live with.</span><span data-lang="id">Memori penuh, galeri berantakan, dan hal kecil yang bikin repot setiap hari.</span></p></div></div>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7z"/></svg></div>
+        <div><b><span data-lang="en">Build the simplest fix</span><span data-lang="id">Membuat solusi paling sederhana</span></b><p><span data-lang="en">Mobile and web apps that are easy to understand from the first tap.</span><span data-lang="id">Aplikasi mobile dan web yang langsung mudah dipahami sejak ketukan pertama.</span></p></div></div>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+        <div><b><span data-lang="en">Keep improving</span><span data-lang="id">Terus diperbaiki</span></b><p><span data-lang="en">Listening to feedback and shipping careful updates long after launch.</span><span data-lang="id">Mendengarkan masukan dan merilis pembaruan yang matang, jauh setelah peluncuran.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow"><span data-lang="en">Our products</span><span data-lang="id">Produk kami</span></span>
+        <h2 class="title"><span data-lang="en">Apps we've built.</span><span data-lang="id">Aplikasi yang kami bangun.</span></h2>
+      </div>
+      <p class="lead" style="max-width:420px"><span data-lang="en">Every product is designed, built and supported in-house.</span><span data-lang="id">Setiap produk dirancang, dibangun, dan didukung langsung oleh kami.</span></p>
+    </div>
+
+    <div class="pgrid">
+      <article class="pcard beres reveal">
+        <div>
+          <div class="top"><img src="assets/beres-icon.webp" alt="Beres app icon"><div><h3>Beres</h3><div class="tag">Android · <span data-lang="en">Storage cleaner</span><span data-lang="id">Pembersih memori</span></div></div></div>
+          <p>
+            <span data-lang="en">Find exact duplicate photos, similar shots, large files and old screenshots — then review everything before you delete. Everything is analyzed on your phone; nothing is uploaded.</span>
+            <span data-lang="id">Temukan foto duplikat persis, foto mirip, file besar, dan screenshot lama — lalu periksa dulu sebelum menghapus. Semua dianalisis di HP-mu; tidak ada yang diunggah.</span>
+          </p>
+          <div class="chips">
+            <span class="chip"><span data-lang="en">Exact duplicates</span><span data-lang="id">Duplikat persis</span></span>
+            <span class="chip"><span data-lang="en">Similar photos</span><span data-lang="id">Foto mirip</span></span>
+            <span class="chip"><span data-lang="en">On-device</span><span data-lang="id">Di perangkat</span></span>
+            <span class="chip"><span data-lang="en">No account</span><span data-lang="id">Tanpa akun</span></span>
+          </div>
+          <div class="links">
+            <!-- When Beres is live, turn this into a link: https://play.google.com/store/apps/details?id=com.beres.devicecleaner -->
+            <span class="main"><span data-lang="en">Coming soon on Google Play</span><span data-lang="id">Segera di Google Play</span></span>
+            <a href="beres-privacy/" data-xlink="beres-privacy/"><span data-lang="en">Privacy</span><span data-lang="id">Privasi</span></a>
+            <a href="beres-privacy/terms.html" data-xlink="beres-privacy/terms.html"><span data-lang="en">Terms</span><span data-lang="id">Persyaratan</span></a>
+          </div>
+        </div>
+        <div class="shot" aria-hidden="true"><img src="assets/beres-similar.webp" alt="" loading="lazy"></div>
+      </article>
+
+      <article class="pcard next reveal">
+        <div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+          <h3><span data-lang="en">Next app</span><span data-lang="id">Aplikasi berikutnya</span></h3>
+          <p><span data-lang="en">A new mobile and web product is in the works. Same principles: simple, private and genuinely useful.</span><span data-lang="id">Produk mobile dan web baru sedang dikerjakan. Prinsipnya sama: sederhana, menjaga privasi, dan benar-benar bermanfaat.</span></p>
+        </div>
+        <span class="eyebrow" style="color:var(--indigo)"><span data-lang="en">In development</span><span data-lang="id">Sedang dikembangkan</span></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--sky)"><span data-lang="en">How we build</span><span data-lang="id">Cara kami membangun</span></span>
+      <h2 class="title"><span data-lang="en">Four principles behind every app.</span><span data-lang="id">Empat prinsip di setiap aplikasi.</span></h2>
+      <p class="lead"><span data-lang="en">Technology should make life easier, not more complicated. These rules keep us honest.</span><span data-lang="id">Teknologi seharusnya membuat hidup lebih mudah, bukan lebih rumit. Aturan ini menjaga kami tetap jujur.</span></p>
+    </div>
+    <div class="agrid">
+      <div class="acard reveal"><span class="n">01</span><b><span data-lang="en">Privacy first</span><span data-lang="id">Privasi nomor satu</span></b><p><span data-lang="en">Process data on the device whenever possible. Never sell what's yours.</span><span data-lang="id">Olah data di perangkat sebisa mungkin. Tidak pernah menjual milikmu.</span></p></div>
+      <div class="acard reveal"><span class="n">02</span><b><span data-lang="en">Simple by design</span><span data-lang="id">Sederhana sejak awal</span></b><p><span data-lang="en">Clear screens, plain words, no tricks. If it needs a manual, we redesign it.</span><span data-lang="id">Layar jelas, bahasa lugas, tanpa trik. Kalau butuh buku panduan, kami desain ulang.</span></p></div>
+      <div class="acard reveal"><span class="n">03</span><b><span data-lang="en">You stay in control</span><span data-lang="id">Kamu tetap pegang kendali</span></b><p><span data-lang="en">No dark patterns or fake warnings. Important actions always ask first.</span><span data-lang="id">Tanpa trik menjebak atau peringatan palsu. Tindakan penting selalu minta izin dulu.</span></p></div>
+      <div class="acard reveal"><span class="n">04</span><b><span data-lang="en">Built to last</span><span data-lang="id">Dibuat untuk bertahan</span></b><p><span data-lang="en">Fast on everyday phones, carefully tested, and maintained over time.</span><span data-lang="id">Ringan di HP sehari-hari, diuji dengan teliti, dan dirawat dalam jangka panjang.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="about">
+  <div class="wrap grid">
+    <div class="monogram reveal" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M34 72V30h17a12 12 0 0 1 0 24H34M50 54l15 18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="30" r="7" fill="#FF8A3D"/></svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow"><span data-lang="en">About</span><span data-lang="id">Tentang</span></span>
+      <h2 class="title"><span data-lang="en">Small studio, big care.</span><span data-lang="id">Studio kecil, perhatian besar.</span></h2>
+      <p><span data-lang="en"><strong>Ron Dev Solutions</strong> is an individual-owned studio based in Indonesia, focused on developing mobile and web apps that bring new, practical innovation to everyday people.</span><span data-lang="id"><strong>Ron Dev Solutions</strong> adalah studio milik perorangan yang berbasis di Indonesia, berfokus mengembangkan aplikasi mobile dan web untuk menghadirkan inovasi baru yang praktis bagi masyarakat.</span></p>
+      <p><span data-lang="en">Being small means every detail gets attention: from how a button feels to how your data is handled. Our first app, <strong>Beres</strong>, helps people free up storage safely — and it's only the beginning.</span><span data-lang="id">Karena kecil, setiap detail mendapat perhatian: dari rasa sebuah tombol sampai cara datamu ditangani. Aplikasi pertama kami, <strong>Beres</strong>, membantu orang mengosongkan memori dengan aman — dan ini baru permulaan.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox reveal">
+      <div>
+        <h2><span data-lang="en">Questions, feedback or ideas?</span><span data-lang="id">Ada pertanyaan, masukan, atau ide?</span></h2>
+        <p><span data-lang="en">We read every message — especially ideas for making our apps better.</span><span data-lang="id">Kami membaca setiap pesan — terutama ide untuk membuat aplikasi kami lebih baik.</span></p>
+      </div>
+      <a class="mail" href="mailto:rondimarten@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+        <span><small><span data-lang="en">Email us</span><span data-lang="id">Kirim email</span></small>rondimarten@gmail.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ron Dev Solutions · <span data-lang="en">Indonesia</span><span data-lang="id">Indonesia</span></span>
+    <nav>
+      <a href="beres-privacy/" data-xlink="beres-privacy/"><span data-lang="en">Beres Privacy Policy</span><span data-lang="id">Kebijakan Privasi Beres</span></a>
+      <a href="beres-privacy/terms.html" data-xlink="beres-privacy/terms.html"><span data-lang="en">Beres Terms</span><span data-lang="id">Persyaratan Beres</span></a>
+      <a href="app-ads.txt">app-ads.txt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var current = document.documentElement.classList.contains("lang-id") ? "id" : "en";
+    window.__setLang(current);
+    var links = document.querySelectorAll(".langs a");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function (e) {
+        e.preventDefault();
+        var l = this.getAttribute("data-l");
+        history.replaceState(null, "", l === "id" ? "#id" : location.pathname);
+        window.__setLang(l);
+      });
+    }
+    if (location.hash === "#id" || location.hash === "#en") setTimeout(function () { window.scrollTo(0, 0); }, 0);
+
+    var nav = document.querySelector("header.nav");
+    function onScroll() { nav.classList.toggle("solid", window.scrollY > 20); }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add("in"); }); }
+  })();
+</script>
+</body>
+</html>
